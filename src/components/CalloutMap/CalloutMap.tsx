@@ -184,7 +184,7 @@ export function CalloutMap({ selectedCommunityId, onSelectCommunity }: CalloutMa
                   top: pct(placement.y, MAP_HEIGHT),
                   width: pct(CARD_W, MAP_WIDTH),
                   height: pct(CARD_H, MAP_HEIGHT),
-                  fontSize: '0.92cqw',
+                  fontSize: '1cqw',
                   borderRadius: '0.35em',
                   border: `1px ${site.status === 'active' ? 'solid' : 'dashed'} ${
                     selected || hot ? PINK : '#9CA3AF'
