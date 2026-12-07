@@ -1,0 +1,1 @@
+export { DotMapHero } from './DotMapHero';

@@ -8,3 +8,53 @@
 body {
   margin: 0;
 }
+
+/* EXPERIMENT: dot-map hero motion. Everything is switched off for prefers-reduced-motion. */
+@keyframes dotmap-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dotmap-pulse {
+  from {
+    r: 4px;
+    opacity: 0.9;
+  }
+  to {
+    r: 16px;
+    opacity: 0;
+  }
+}
+@keyframes dotmap-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes dotmap-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.dotmap-arc {
+  stroke-dasharray: 1;
+  animation: dotmap-draw 1.2s ease-out both;
+}
+.dotmap-pulse {
+  animation: dotmap-pulse 2s ease-out infinite;
+}
+.dotmap-blink {
+  animation: dotmap-blink 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dotmap-arc,
+  .dotmap-pulse,
+  .dotmap-blink {
+    animation: none;
+  }
+  .dotmap-pulse {
+    opacity: 0.4;
+  }
+}
