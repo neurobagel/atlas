@@ -8,3 +8,33 @@
 body {
   margin: 0;
 }
+
+/* EXPERIMENT: community-cell arena. The transform origin is the SVG origin, which is the cell's
+   centre because each cell sits inside a translated group. */
+@keyframes cell-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.cell-pop {
+  animation: cell-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.cell-hover {
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell-pop {
+    animation: none;
+  }
+  .cell-hover {
+    transition: none;
+  }
+}
