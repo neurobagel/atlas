@@ -8,3 +8,32 @@
 body {
   margin: 0;
 }
+
+/* EXPERIMENT: network treemap. Tiles glide to their new rectangles when the size mode changes. */
+.treemap-rect {
+  font-family: inherit;
+  transition:
+    left 600ms ease,
+    top 600ms ease,
+    width 600ms ease,
+    height 600ms ease,
+    box-shadow 150ms ease,
+    filter 120ms ease;
+}
+.treemap-enter {
+  animation: treemap-in 400ms ease backwards;
+}
+@keyframes treemap-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .treemap-rect {
+    transition: none;
+  }
+  .treemap-enter {
+    animation: none;
+  }
+}
