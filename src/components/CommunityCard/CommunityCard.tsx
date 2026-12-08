@@ -10,28 +10,10 @@ import { alpha } from '@mui/material/styles';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { avatarColor } from '~/utils/colors';
 import { ONBOARDING_COLOR } from '~/utils/constants';
 import type { Community, CommunityNode, CommunityStats } from '~/utils/types';
 import { StatCell } from './StatCell';
-
-const AVATAR_COLORS = [
-  '#D9748D',
-  '#4F7CAC',
-  '#5B9A8B',
-  '#C08A3E',
-  '#7A6BB0',
-  '#B35C44',
-  '#5E8C3A',
-  '#9B5A8E',
-  '#5A6B7B',
-];
-
-// Picks a stable colour per community so the fallback avatar doesn't change between renders.
-// Multiplying by 31 makes each character's position count, so similar ids spread out.
-function avatarColor(id: string) {
-  const hash = [...id].reduce((acc, char) => (acc * 31 + char.charCodeAt(0)) >>> 0, 0);
-  return AVATAR_COLORS[hash % AVATAR_COLORS.length];
-}
 
 // Keeps clicks on inner controls from also selecting the card
 function stopPropagation(event: MouseEvent) {
