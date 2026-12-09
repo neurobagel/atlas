@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from '@mui/material/Button';
+import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { COMMUNITIES, COMMUNITY_STATS, NODES } from '~/utils/constants';
 import { GRADIENT_FROM, GRADIENT_TO, layoutRing } from '~/utils/ring';
@@ -43,6 +44,8 @@ function LegendDot({ className, style }: { className?: string; style?: React.CSS
 }
 
 export function RingHero({ selectedCommunityId, onSelectCommunity }: RingHeroProps) {
+  // Tailwind's preflight is off, so plain HTML and SVG text don't pick up the MUI font by themselves
+  const { fontFamily } = useTheme().typography;
   const isDesktop = useMediaQuery('(min-width: 768px)');
   const [tappedId, setTappedId] = useState<string | null>(null);
 
@@ -68,6 +71,7 @@ export function RingHero({ selectedCommunityId, onSelectCommunity }: RingHeroPro
   return (
     <section
       className="grid grid-cols-1 items-center gap-2 lg:h-[calc(100vh-6rem)] lg:min-h-[36rem] lg:grid-cols-[17rem_1fr] xl:grid-cols-[24rem_1fr]"
+      style={{ fontFamily }}
       data-cy="ring-hero"
     >
       <div className="px-2 pt-4 lg:pt-0">
